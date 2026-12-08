@@ -1,13 +1,11 @@
 name: CI
-
 on:
   push:
-    branches: [master]
+    branches: [main]
   pull_request:
 
 permissions:
   contents: read
-
 jobs:
   build:
     name: build (${{ matrix.java }})
