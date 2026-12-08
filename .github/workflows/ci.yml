@@ -6,6 +6,9 @@ on:
   pull_request:
 jobs:
   build:
+    strategy:
+      matrix: { java: [ '21','25' ] }
+      fail-fast: false
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7
