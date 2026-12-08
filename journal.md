@@ -32,3 +32,6 @@ Cache hit occurred on the primary key setup-java-Linux-x64-maven-d487742443d557c
 ```
 La branche build (25) compile encore quand le réglage est à 25.
 
+## 9.
+{"version":"0.1.0-SNAPSHOT"}
+
