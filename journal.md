@@ -23,4 +23,12 @@ Cache hit occurred on the primary key setup-java-Linux-x64-maven-d487742443d557c
       fail-fast: false
 ```
 ## 7.
-zzzfz
+```
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:compile (default-compile) on project demo-cicd: Fatal error compiling: error: release version 25 not supported -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+```
+La branche build (25) compile encore quand le réglage est à 25.
+
