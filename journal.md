@@ -35,3 +35,7 @@ La branche build (25) compile encore quand le réglage est à 25.
 ## 9.
 {"version":"0.1.0-SNAPSHOT"}
 
+## 10.
+```Warning: No files were found with the provided path: targot/demo-cicd-*.jar. No artifacts will be uploaded.```
+Le job est en orange. 
+
