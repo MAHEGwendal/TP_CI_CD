@@ -46,7 +46,7 @@ jobs:
           image-ref: ${{ env.IMAGE }}:ci
           format: table
           severity: 'HIGH,CRITICAL'
-          exit-code: '0'
+          exit-code: '1'
 
       - name: Tags
         id: meta
