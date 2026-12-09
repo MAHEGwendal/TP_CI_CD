@@ -222,3 +222,12 @@ La 1ère ligne désigne le commit
 | libc6 | CVE-2026-136270 | HIGH | fixed | 2.39-0ubuntu8.12 | 2.39-0ubuntu8.13 | idem |
 | locales | CVE-2026-136270 | HIGH | fixed | 2.39-0ubuntu8.12 | 2.39-0ubuntu8.13 | idem |
   
+## 5.
+Prédiction : le scan ne repasseras pas en vert 
+
+| Library | Vulnerability | Severity | Status | Installed Version | Fixed Version | Title |
+| ------- | ------------- | -------- | ------ | ----------------- | ------------- | ----- |
+| libc-bin | CVE-2026-136270 | HIGH | fixed | 2.39-0ubuntu8.12 | 2.39-0ubuntu8.13 | The OUTPUT_CHARSET environment variable is not sanitized and is passed ... ([avd](https://avd.aquasec.com/nvd/cve-2026-136270)) |
+| libc6 | CVE-2026-136270 | HIGH | fixed | 2.39-0ubuntu8.12 | 2.39-0ubuntu8.13 | idem |
+| locales | CVE-2026-136270 | HIGH | fixed | 2.39-0ubuntu8.12 | 2.39-0ubuntu8.13 | idem |
+
