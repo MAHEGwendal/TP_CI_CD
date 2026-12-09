@@ -141,7 +141,7 @@ curl.exe -s localhost:8080/version
 | contexte après `.dockerignore`                | 61.44 kB |
 | premier build en CI (étape 7)                 | 110 Ko    |
 | second build en CI                            | 35.96 Ko     |
-| visibilité du paquet à sa création (étape 12) |        |
+| visibilité du paquet à sa création (étape 12) | public |
 
 
 ## 4.
@@ -184,3 +184,24 @@ Error: Process completed with exit code 1.
 ```
 
 ## 10.
+https://github.com/MAHEGwendal/TP_CI_CD/pkgs/container/tp_ci_cd
+
+
+## 11.
+Tags présents dans l'onglet Packages :
+- `main`
+
+main désignera une autre image après la prochaine fusion sur main : c'est un tag mobile, metadata-action le repose sur chaque nouveau build de la branche. L'image actuelle ne restera joignable que par son digest.
+
+## 12.
+Visibilité lue sur la page du paquet : public. Pull sans docker login, puis lancement :
+```
+docker pull ghcr.io/mahegwendal/tp_ci_cd:main
+Digest: sha256:8ea8eb6f68068a20ac0c631173d5962af3502c0f92de2499a5ddbd5d9059c82d
+Status: Downloaded newer image for ghcr.io/mahegwendal/tp_ci_cd:main
+
+docker run -d --rm --name tp9-pull -p 8089:8080 ghcr.io/mahegwendal/tp_ci_cd:main
+curl localhost:8089/version
+{"version":"0.1.0-SNAPSHOT"}
+```
+
