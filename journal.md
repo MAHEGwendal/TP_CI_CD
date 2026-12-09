@@ -139,8 +139,8 @@ curl.exe -s localhost:8080/version
 | taille de `maven:3.9-eclipse-temurin-25`      | 694 MB |
 | contexte avant `.dockerignore` (étape 5)      | 7.398 MB |
 | contexte après `.dockerignore`                | 61.44 kB |
-| premier build en CI (étape 7)                 |        |
-| second build en CI                            |        |
+| premier build en CI (étape 7)                 | 110 Ko    |
+| second build en CI                            | 35.96 Ko     |
 | visibilité du paquet à sa création (étape 12) |        |
 
 
@@ -172,6 +172,15 @@ Mesure 2 : modification de `pom.xml`
 - avant : 7.398 MB (surtout `target/`, environ 6.8 MB de jars)
 - après : 61.44 kB
 
-## 6.
+## 6 & 7.
 
 Test 2ème push.
+
+## 9.
+```
+curl: (22) The requested URL returned error: 503
+Error: /health KO
+Error: Process completed with exit code 1.
+```
+
+## 10.
