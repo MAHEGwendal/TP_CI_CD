@@ -176,4 +176,11 @@ Mesure 2 : modification de `pom.xml`
 
 Test 2ème push.
 
-## 8.
+## 9.
+```
+curl: (22) The requested URL returned error: 503
+Error: /health KO
+Error: Process completed with exit code 1.
+```
+
+## 10.
