@@ -205,3 +205,13 @@ curl localhost:8089/version
 {"version":"0.1.0-SNAPSHOT"}
 ```
 
+# TP 10
+
+## 1.
+```
+git ls-remote --tags https://github.com/aquasecurity/trivy-action 'v0.36.0*'
+a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8        refs/tags/v0.36.0
+ed142fd0673e97e23eac54620cfb913e5ce36c25        refs/tags/v0.36.0^{}
+```
+La 1ère ligne désigne le commit 
+

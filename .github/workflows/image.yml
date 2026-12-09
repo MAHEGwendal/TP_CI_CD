@@ -39,6 +39,15 @@ jobs:
             || { docker logs app; echo "::error::/health KO"; exit 1; }
           docker rm -f app
 
+      # rapport seulement pour l'instant (exit-code 0) : le job ne casse pas encore sur une CVE
+      - name: Trivy scan
+        uses: aquasecurity/trivy-action@<sha40>  # v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE }}:ci
+          format: table
+          severity: 'HIGH,CRITICAL'
+          exit-code: '0'
+
       - name: Tags
         id: meta
         uses: docker/metadata-action@v6
