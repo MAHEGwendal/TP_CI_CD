@@ -46,7 +46,7 @@ public final class App {
 
   /** The port comes from the environment: the same image runs locally and in production. */
   static int port(String raw) {
-    if (raw == null || raw == "") {
+    if (raw == null || raw.isBlank()) {
       return DEFAULT_PORT;
     }
     return Integer.parseInt(raw.strip());

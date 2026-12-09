@@ -84,5 +84,10 @@ Le job est en orange.
 ```
 [ERROR] Medium: Comparison of String parameter using == or != in org.sebsy.cicd.App.port(String) [org.sebsy.cicd.App] At App.java:[line 49] ES_COMPARING_PARAMETER_STRING_WITH_EQ
 ```
-- Lien du run : 
+- Lien du run : https://github.com/MAHEGwendal/TP_CI_CD/actions/runs/48264403315/job/148166030906?pr=1
 
+## 13.
+```
+[ERROR] Medium: Comparison of String parameter using == or != in org.sebsy.cicd.App.port(String) [org.sebsy.cicd.App] At App.java:[line 49] ES_COMPARING_PARAMETER_STRING_WITH_EQ
+```
+L'erreur est bien la même.
