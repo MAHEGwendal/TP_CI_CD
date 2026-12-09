@@ -103,3 +103,75 @@ All checks have failed
 No conflict with base branch - Merging can be perfomed automatically
 
 Au final, on peut merge même si les tests ont échoué.
+
+
+# TP 9
+
+## 1.
+```
+FROM maven:3.9-eclipse-temurin-25 AS build
+WORKDIR /app
+COPY pom.xml .
+RUN mvn -B dependency:go-offline
+COPY src ./src
+RUN mvn -B clean package -DskipTests
+
+FROM eclipse-temurin:25-jre-noble
+WORKDIR /app
+COPY --from=build /app/target/demo-cicd-*.jar app.jar
+USER 1000:1000
+ENTRYPOINT ["java", "-jar", "app.jar"]
+```
+
+## 2.
+```
+curl.exe -s localhost:8080/health
+{"status":"UP"}
+
+curl.exe -s localhost:8080/version
+{"version":"0.1.0-SNAPSHOT"}
+```
+
+## 3.
+| Mesure                                        | Valeur |
+| --------------------------------------------- | ------ |
+| taille de `demo-cicd:local` (étape 3)         | 443 MB |
+| taille de `maven:3.9-eclipse-temurin-25`      | 694 MB |
+| contexte avant `.dockerignore` (étape 5)      | 7.398 MB |
+| contexte après `.dockerignore`                | 61.44 kB |
+| premier build en CI (étape 7)                 |        |
+| second build en CI                            |        |
+| visibilité du paquet à sa création (étape 12) |        |
+
+
+## 4.
+
+Prédictions :
+- modification de `App.java` : première instruction non CACHED = `COPY src ./src` (les couches `COPY pom.xml` et `dependency:go-offline` restent en cache).
+- modification de `pom.xml` : première instruction non CACHED = `COPY pom.xml .`, donc `dependency:go-offline` et tout ce qui suit sont rejoués.
+
+Mesure 1 : modification d'une ligne de `App.java`
+```
+[build 2/6] WORKDIR /app                              CACHED
+[build 3/6] COPY pom.xml .                            CACHED
+[build 4/6] RUN mvn -B dependency:go-offline          CACHED
+[build 5/6] COPY src ./src
+[build 6/6] RUN mvn -B clean package -DskipTests
+```
+
+Mesure 2 : modification de `pom.xml`
+```
+[build 2/6] WORKDIR /app                              CACHED
+[build 3/6] COPY pom.xml .
+[build 4/6] RUN mvn -B dependency:go-offline
+[build 5/6] COPY src ./src
+[build 6/6] RUN mvn -B clean package -DskipTests
+```
+
+## 5.
+- avant : 7.398 MB (surtout `target/`, environ 6.8 MB de jars)
+- après : 61.44 kB
+
+## 6.
+
+Test 2ème push.

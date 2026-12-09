@@ -11,6 +11,7 @@
   <name>demo-cicd</name>
   <description>Service de demonstration du module CI/CD : health, version, calcul SemVer.</description>
 
+  <!-- TP 09: cache test -->
   <properties>
     <!-- 21, not 25: TP 07 builds this project on a JDK 21/25 matrix, and a floor at 25 would fail
          the 21 branch for nothing. The production image still runs on a 25 JRE. -->
