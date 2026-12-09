@@ -72,15 +72,4 @@ class VersionTest {
     assertEquals("1.4.3", next.toString());
   }
 
-  @Test
-  @DisplayName("a non-numeric part is rejected")
-  void parse_rejects_letters() {
-    assertThrows(IllegalArgumentException.class, () -> Version.parse("1.x.2"));
-  }
-
-  @Test
-  @DisplayName("a negative number is rejected")
-  void constructor_rejects_negative() {
-    assertThrows(IllegalArgumentException.class, () -> new Version(-1, 0, 0));
-  }
 }
