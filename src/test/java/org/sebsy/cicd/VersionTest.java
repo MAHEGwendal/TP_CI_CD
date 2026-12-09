@@ -29,14 +29,58 @@ class VersionTest {
   }
 
   @Test
+  @DisplayName("a breaking change resets minor and patch")
+  void next_major_resets_minor_and_patch() {
+    Version next = Version.parse("1.4.2").nextMajor();
+
+    assertEquals("2.0.0", next.toString());
+  }
+
+  @Test
   @DisplayName("versions compare number by number, not as text")
   void compare_is_numeric() {
     assertTrue(Version.parse("1.10.0").compareTo(Version.parse("1.9.0")) > 0);
   }
 
   @Test
+  @DisplayName("the smallest version, 0.0.0, is valid")
+  void parse_accepts_zero() {
+    Version version = Version.parse("0.0.0");
+
+    assertEquals(0, version.major());
+    assertEquals(0, version.minor());
+    assertEquals(0, version.patch());
+  }
+
+  @Test
+  @DisplayName("the major wins over any minor or patch")
+  void major_outweighs_minor_and_patch() {
+    assertTrue(Version.parse("2.0.0").compareTo(Version.parse("1.99.99")) > 0);
+  }
+
+  @Test
   @DisplayName("a malformed version is rejected, never guessed")
   void parse_rejects_garbage() {
     assertThrows(IllegalArgumentException.class, () -> Version.parse("1.4"));
+  }
+
+  @Test
+  @DisplayName("a fix only moves the patch")
+  void next_patch_moves_only_the_patch() {
+    Version next = Version.parse("1.4.2").nextPatch();
+
+    assertEquals("1.4.3", next.toString());
+  }
+
+  @Test
+  @DisplayName("a non-numeric part is rejected")
+  void parse_rejects_letters() {
+    assertThrows(IllegalArgumentException.class, () -> Version.parse("1.x.2"));
+  }
+
+  @Test
+  @DisplayName("a negative number is rejected")
+  void constructor_rejects_negative() {
+    assertThrows(IllegalArgumentException.class, () -> new Version(-1, 0, 0));
   }
 }
