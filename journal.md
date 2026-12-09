@@ -91,3 +91,15 @@ Le job est en orange.
 [ERROR] Medium: Comparison of String parameter using == or != in org.sebsy.cicd.App.port(String) [org.sebsy.cicd.App] At App.java:[line 49] ES_COMPARING_PARAMETER_STRING_WITH_EQ
 ```
 L'erreur est bien la même.
+
+## 15.
+https://github.com/MAHEGwendal/TP_CI_CD/issues/4
+
+## 18.
+La PR va indiquer que le coverage de test ne seras pas atteint et le bouton de fusion seras griser mais disponible.
+
+All checks have failed
+
+No conflict with base branch - Merging can be perfomed automatically
+
+Au final, on peut merge même si les tests ont échoué.
