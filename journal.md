@@ -174,4 +174,4 @@ Mesure 2 : modification de `pom.xml`
 
 ## 6.
 
-Test 2ème push
+Test 2ème push.
