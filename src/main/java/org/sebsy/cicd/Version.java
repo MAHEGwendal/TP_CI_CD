@@ -1,5 +1,6 @@
 package org.sebsy.cicd;
 
+import java.util.Comparator;
 import java.util.Objects;
 
 /**
@@ -41,16 +42,19 @@ public record Version(int major, int minor, int patch) implements Comparable<Ver
     return new Version(major, minor + 1, 0);
   }
 
-  // TODO (TP 08): nextMajor() — a breaking change resets minor AND patch.
+  /** A breaking change: the major moves, minor and patch go back to zero. */
+  public Version nextMajor() {
+    return new Version(major + 1, 0, 0);
+  }
+
+  private static final Comparator<Version> ORDER =
+      Comparator.comparingInt(Version::major)
+          .thenComparingInt(Version::minor)
+          .thenComparingInt(Version::patch);
 
   @Override
   public int compareTo(Version other) {
-    int m = Integer.compare(major, other.major);
-    if (m != 0) {
-      return m;
-    }
-    int n = Integer.compare(minor, other.minor);
-    return n != 0 ? n : Integer.compare(patch, other.patch);
+    return ORDER.compare(this, other);
   }
 
   @Override
