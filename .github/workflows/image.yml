@@ -41,7 +41,7 @@ jobs:
 
       # rapport seulement pour l'instant (exit-code 0) : le job ne casse pas encore sur une CVE
       - name: Trivy scan
-        uses: aquasecurity/trivy-action@<sha40>  # v0.36.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
         with:
           image-ref: ${{ env.IMAGE }}:ci
           format: table
